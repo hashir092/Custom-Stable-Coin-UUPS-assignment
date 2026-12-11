@@ -6,20 +6,12 @@ import {ERC20Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC20/
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import {UUPSUpgradeable} from "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol";
 
-contract CustomStablecoin is
-    Initializable,
-    ERC20Upgradeable,
-    OwnableUpgradeable,
-    UUPSUpgradeable
-{
+contract CustomStablecoin is Initializable, ERC20Upgradeable, OwnableUpgradeable, UUPSUpgradeable {
     constructor() {
         _disableInitializers();
     }
 
-    function initialize(
-        address initialOwner,
-        uint256 initialSupply
-    ) public initializer {
+    function initialize(address initialOwner, uint256 initialSupply) public initializer {
         __ERC20_init("Hashir Stablecoin", "HSC");
         __Ownable_init(initialOwner);
         __UUPSUpgradeable_init();
@@ -38,7 +30,5 @@ contract CustomStablecoin is
     }
 
     // Only owner can authorize upgrades
-    function _authorizeUpgrade(
-        address newImplementation
-    ) internal override onlyOwner {}
+    function _authorizeUpgrade(address newImplementation) internal override onlyOwner {}
 }
